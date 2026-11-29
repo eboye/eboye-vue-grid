@@ -160,6 +160,33 @@ describe('totals row (aggregation feature)', () => {
 })
 
 describe('pinned rows (row pinning feature)', () => {
+  it('applies the data row height to body and pinned rows, independently of totals', async () => {
+    const rowHeight = vi.fn((row: Row) => (row.id === 2 ? 'auto' : 36))
+    const w = mount(VGrid, {
+      props: { rows, columns, rowKey: 'id', pinnedRows: { top: [1, 2] }, totals: true, rowHeight },
+    })
+    const first = w.get('[data-pinned-key="1"]')
+    const second = w.get('[data-pinned-key="2"]')
+    const body = w.get('[data-row-key="3"]')
+    const total = w.get('.vg-row-total')
+    expect(first.classes()).toContain('vg-row-sized')
+    expect(body.classes()).toContain('vg-row-sized')
+    expect(second.classes()).not.toContain('vg-row-sized')
+    expect(total.classes()).not.toContain('vg-row-sized')
+
+    await w.setProps({ rowHeight: 48 })
+    expect(second.attributes('style')).toContain('--_vg-data-row-height: 48px')
+    await w.setProps({ rowHeight: Number.NaN })
+    expect(first.classes()).not.toContain('vg-row-sized')
+    expect(body.classes()).not.toContain('vg-row-sized')
+
+    rowHeight.mockClear()
+    await w.setProps({ rowHeight, virtual: { rowHeight: 40 } })
+    expect(rowHeight).not.toHaveBeenCalled()
+    expect(first.classes()).toContain('vg-row-virtual')
+    expect(first.classes()).not.toContain('vg-row-sized')
+  })
+
   it('pins rows by key above and below the body, in model order, out of the body', async () => {
     const w = mount(VGrid, {
       props: { rows, columns, rowKey: 'id', pinnedRows: { top: [3, 1], bottom: [2] } },

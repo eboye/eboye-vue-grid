@@ -342,8 +342,14 @@
   }
   /* Mark rows at render time so a nested grid uses its own scrolling mode. */
   .vg-row.vg-row-virtual > .vg-cell {
+    --_vg-cell-height: var(--vg-row-height);
+  }
+  .vg-row.vg-row-sized > .vg-cell {
+    --_vg-cell-height: var(--_vg-data-row-height);
+  }
+  .vg-row:is(.vg-row-virtual, .vg-row-sized) > .vg-cell {
     box-sizing: border-box;
-    height: var(--vg-row-height);
+    height: var(--_vg-cell-height);
     overflow: hidden;
   }
   .vg-checkbox {

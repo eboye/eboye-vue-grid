@@ -49,13 +49,16 @@ const items = computed(() => {
       ? props.rows
       : grid.sortRows(props.rows)
   const first = span ? span.start : 0
+  const rowHeight = grid.dataRowHeight.value
   return rows.map((row, i) => {
     const key = grid.getKey(row)
     const expandable = grid.canExpand(row)
     const at = first + i
+    const group = grid.grouping?.isGroup(row) ? (row as RowGroup) : undefined
     return {
       row,
-      group: grid.grouping?.isGroup(row) ? (row as RowGroup) : undefined,
+      group,
+      height: group ? undefined : rowHeight?.(row),
       key,
       index: props.indexOffset + at,
       expandable,
@@ -99,6 +102,7 @@ watchEffect(() => {
         'vg-row',
         {
           'vg-row-virtual': layout,
+          'vg-row-sized': item.height,
           'vg-row-selected': item.selected,
           'vg-row-highlighted': !item.group && grid.isHighlighted(item.key),
           'vg-row-clickable': !item.group && grid.rowClickable.value,
@@ -112,7 +116,11 @@ watchEffect(() => {
       :data-vg-row-key-type="typeof item.key"
       :data-depth="depth"
       :data-group-level="item.group?.level"
-      :style="depth ? { '--vg-depth': depth } : undefined"
+      :style="
+        depth || item.height
+          ? { '--vg-depth': depth || undefined, '--_vg-data-row-height': item.height }
+          : undefined
+      "
       :aria-level="grid.keyboardNav && grid.treeMode.value ? depth + 1 : undefined"
       :aria-expanded="
         item.expandable && grid.keyboardNav && grid.treeMode.value ? item.expanded : undefined

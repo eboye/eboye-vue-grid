@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Set data-row heights in pixels or mix fixed and content-sized rows with a `row-height`
+  callback. Virtualized rows continue to use `virtual.rowHeight`.
+
 ## 0.29.0 — 2026-11-28
 
 - Add an optional status bar counts group that announces the visible and fully expanded counts
