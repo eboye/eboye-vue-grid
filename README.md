@@ -622,21 +622,26 @@ be installed and bundled in a clean consumer app.
    `npm install` (lockfile) and `npm run build` (regenerates the agent reference).
 2. Turn the CHANGELOG's `## Unreleased` into `## <version> — <date>`. Its text becomes the GitHub
    release notes.
-3. Commit, tag and push the tag:
+3. After GitHub CI passes on the base commit, commit and push the version bump to Gitea
+   (`origin/main`). Create the annotated tag and run the release helper.
 
    ```sh
-   git commit -am "chore: release 0.4.0" && git tag -a v0.4.0 -m v0.4.0
-   git push origin main --follow-tags
+   git commit -am "chore: release 0.4.0"
+   git push origin HEAD:refs/heads/main
+   git tag -a v0.4.0 -m "Release 0.4.0"
+   bash scripts/push-release-tag.sh v0.4.0
    ```
 
-   `origin` (Gitea) has a push mirror to GitHub with "Sync when commits are pushed", so the tag
-   reaches GitHub within seconds and starts the workflow. The mirror makes GitHub an exact copy:
-   push only to Gitea, since anything pushed only to GitHub is removed on the next sync. If
-   GitHub missed a push (an outage), use "Synchronize now" in the repository's Mirror Settings.
+   Gitea is the source of the push mirror. The helper pushes the tag to Gitea and checks that
+   GitHub has the same tag object. The mirrored tag starts the release workflow. Tags pushed
+   directly to GitHub can be removed during the next sync, causing a published release to become
+   a draft. If verification times out, use "Synchronize now" in Gitea's Mirror Settings and rerun
+   the helper.
 
 The workflow checks that the tag matches every package version, builds, type-checks and tests,
 publishes the grid, then the MCP server and the renderer template (skipping versions npm already
-has, so a failed run can be re-run), and creates the GitHub release. A pre-release tag
+has, so a failed run can be re-run), and creates the GitHub release with the existing tag. Verify
+the public GitHub release and the three npm versions before announcing the release. A pre-release tag
 (`v0.4.0-beta.1`) publishes under the `next` dist-tag and marks the release as a pre-release.
 
 ## License
