@@ -1,4 +1,4 @@
-# Publishes the packages to npm when a version tag is pushed (`git push github v0.4.0`), with npm
+# Publishes the packages to npm when Gitea mirrors a version tag to GitHub, with npm
 # trusted publishing: npm trusts this workflow through GitHub's OIDC token, so no npm token is
 # stored anywhere and provenance is attached automatically. Then creates the GitHub release from
 # the CHANGELOG. Each package's trusted publisher on npmjs.com names this file: `release.yml`.
@@ -107,4 +107,4 @@ jobs:
           } >> notes.md
           prerelease=""
           case "$VERSION" in *-*) prerelease="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md $prerelease
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md $prerelease
