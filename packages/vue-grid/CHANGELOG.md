@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.30.0 — 2026-11-29
 
 - Set data-row heights in pixels or mix fixed and content-sized rows with a `row-height`
   callback. Virtualized rows continue to use `virtual.rowHeight`.
