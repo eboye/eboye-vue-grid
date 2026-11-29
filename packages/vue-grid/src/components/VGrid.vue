@@ -191,6 +191,11 @@ const props = withDefaults(
     rowClickable?: boolean
     /** Extra classes for a row. */
     rowClass?: (row: T, index: number) => ClassValue
+    /**
+     * Data row height in pixels, `'auto'` for content sizing (default), or a function of the row.
+     * Row virtualization takes precedence and uses its own fixed `virtual.rowHeight`.
+     */
+    rowHeight?: number | 'auto' | ((row: T) => number | 'auto' | undefined)
     /** Extra attributes for each data row, such as test hooks (`{ 'data-test': ... }`). */
     rowAttrs?: (ctx: RowAttrsContext<T>) => ExtraAttrs | null | undefined
     /**
@@ -571,6 +576,14 @@ function resolveRenderer(col: ColumnDef<T>): {
 /** `virtual`, when the virtual scrolling feature is on. */
 const virtualOptions = computed(() => (features.virtualScrolling ? props.virtual || false : false))
 const isVirtual = computed(() => !!virtualOptions.value)
+const dataRowHeight = computed(() => {
+  const option = props.rowHeight
+  if (isVirtual.value || option === undefined || option === 'auto') return
+  return (row: T) => {
+    const height = typeof option === 'function' ? option(row) : option
+    if (typeof height === 'number' && Number.isFinite(height) && height > 0) return `${height}px`
+  }
+})
 const selectMode = computed<false | 'multi' | 'single'>(() =>
   !features.selection
     ? false
@@ -1645,6 +1658,7 @@ const context: GridContext = {
   toggleRow: (row, range) => sel?.toggleRow(row, range),
   isHighlighted: (key) => highlighted.value.has(key),
   rowClass: (row, index) => props.rowClass?.(row, index),
+  dataRowHeight,
   attrs: features.attributes?.useExtraAttrs(props, resolvedColumns),
   rowClickable: computed(() => props.rowClickable),
   flash: computed(() => props.flash ?? false),

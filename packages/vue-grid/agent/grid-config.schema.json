@@ -168,6 +168,9 @@
     "rowClass": {
       "description": "Extra classes for a row."
     },
+    "rowHeight": {
+      "description": "Data row height in pixels, `'auto'` for content sizing (default), or a function of the row. Row virtualization takes precedence and uses its own fixed `virtual.rowHeight`."
+    },
     "rowAttrs": {
       "description": "Extra attributes for each data row, such as test hooks (`{ 'data-test': ... }`)."
     },

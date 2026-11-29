@@ -517,7 +517,7 @@
     background: var(--vg-color-accent);
     animation: vg-progress 1.1s ease-in-out infinite;
   }
-  .vg-row.vg-row-virtual > .vg-cell {
+  .vg-row:is(.vg-row-virtual, .vg-row-sized) > .vg-cell {
     padding-block: 0;
   }
   .vg-checkbox input {

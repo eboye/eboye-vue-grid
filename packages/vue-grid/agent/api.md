@@ -70,6 +70,7 @@ Opt-in: pass them as `:features="[…]"` on `<VGrid>` or once via `createVueGrid
 | `columnHeaderAttrs` | `(ctx: ColumnHeaderAttrsContext<T>) => DataAttrs \| null \| undefined` |  | `attributesFeature` | Application data attributes for each native data column header (attributes feature). |
 | `rowClickable` | `boolean` | `false` |  | Pointer cursor on rows (`row-click` is emitted either way). |
 | `rowClass` | `(row: T, index: number) => ClassValue` |  |  | Extra classes for a row. |
+| `rowHeight` | `number \| 'auto' \| ((row: T) => number \| 'auto' \| undefined)` |  |  | Data row height in pixels, `'auto'` for content sizing (default), or a function of the row. Row virtualization takes precedence and uses its own fixed `virtual.rowHeight`. |
 | `rowAttrs` | `(ctx: RowAttrsContext<T>) => ExtraAttrs \| null \| undefined` |  | `attributesFeature` | Extra attributes for each data row, such as test hooks (`{ 'data-test': ... }`). |
 | `rowReorder` | `boolean` |  | `rowReorderFeature` | Rows can be moved: a handle column to drag them by, and Alt+↑ / Alt+↓. The grid emits `row-move`; your handler moves the row (`moveRow`). Needs the row reorder feature. |
 | `cellAttrs` | `(ctx: CellAttrsContext<T>) => ExtraAttrs \| null \| undefined` |  | `attributesFeature` | Extra attributes for each cell of a data row, such as test hooks. |

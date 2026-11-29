@@ -1462,6 +1462,34 @@ allSelected, filterCount, summary, range, clearFilters }` and replaces the defau
 - The bar is a `group` labelled "Grid status"; style it with `.vg-status-bar`. Its component loads
   on demand (own chunk).
 
+## Data row heights
+
+Without row virtualization, each row sizes to its tallest rendered cell by default. Use
+`row-height` to set a fixed height in pixels, explicitly request `'auto'`, or mix the two with a
+callback that receives the row.
+
+```vue
+<VGrid
+  :rows="tasks"
+  :columns="columns"
+  row-key="id"
+  :row-height="(task) => (task.hasExpandableLists ? 'auto' : 36)"
+/>
+```
+
+- Returning `'auto'` or `undefined` uses content sizing. Nonpositive and nonfinite numbers also
+  use content sizing. A fixed row height includes the cell borders, removes vertical cell padding,
+  and clips overflowing cell content. Use `'auto'` for rows with expandable cell content.
+- Pagination, pinned columns, pinned data rows, and the data rows of tree and grouped views
+  support this option. Group headings, totals, skeletons, and detail panels keep their own sizing.
+- With **row virtualization**, `virtual.rowHeight` controls every data row. Use the `#detail` slot
+  when expandable content needs variable height in a virtual grid.
+- With **column virtualization only**, fixed heights are stable. An auto row sizes to the
+  columns currently rendered, so it can change height as columns enter and leave the window.
+
+See the [mixed row heights example](../../stories/grid/RowHeightsFixture.vue) for two independently
+expandable lists in one data row.
+
 ## Virtual scrolling
 
 ```vue

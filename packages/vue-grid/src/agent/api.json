@@ -225,6 +225,12 @@
       "description": "Extra classes for a row."
     },
     {
+      "name": "rowHeight",
+      "type": "number | 'auto' | ((row: T) => number | 'auto' | undefined)",
+      "required": false,
+      "description": "Data row height in pixels, `'auto'` for content sizing (default), or a function of the row. Row virtualization takes precedence and uses its own fixed `virtual.rowHeight`."
+    },
+    {
       "name": "rowAttrs",
       "type": "(ctx: RowAttrsContext<T>) => ExtraAttrs | null | undefined",
       "required": false,

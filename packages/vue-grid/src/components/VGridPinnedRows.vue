@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, shallowRef, watch } from 'vue'
+import { computed, onBeforeUnmount, shallowRef, watch } from 'vue'
 import { useInternalGrid, type PinnedRowItem } from '../internal/context'
 import VGridCell from './VGridCell.vue'
 import VGridTotalCell from './VGridTotalCell.vue'
@@ -19,6 +19,12 @@ const props = defineProps<{
 const grid = useInternalGrid()
 /** `row-attrs` (attributes feature; nothing without it). */
 const vExtraAttrs = grid.attrs?.directive
+const rowHeights = computed(() => {
+  const resolve = grid.dataRowHeight.value
+  return (
+    resolve && props.items.map((item) => (item.kind === 'total' ? undefined : resolve(item.row)))
+  )
+})
 
 // The top section sticks right under the header (whose height the header publishes), and both
 // keep focused rows clear of themselves (`scroll-padding`): publish the section's height on the
@@ -57,7 +63,7 @@ onBeforeUnmount(() => {
       :class="[
         'vg-row',
         'vg-row-pinned',
-        { 'vg-row-virtual': ariaStart !== undefined },
+        { 'vg-row-virtual': ariaStart !== undefined, 'vg-row-sized': rowHeights?.[i] },
         item.kind === 'total'
           ? 'vg-row-total'
           : [
@@ -75,6 +81,7 @@ onBeforeUnmount(() => {
       ]"
       :data-pinned-key="item.kind === 'total' ? undefined : String(item.key)"
       :data-vg-row-key-type="item.kind === 'total' ? undefined : typeof item.key"
+      :style="rowHeights?.[i] ? { '--_vg-data-row-height': rowHeights[i] } : undefined"
       :aria-rowindex="ariaStart !== undefined ? ariaStart + i : undefined"
       :aria-label="item.kind === 'total' ? grid.totals?.label.value : undefined"
     >

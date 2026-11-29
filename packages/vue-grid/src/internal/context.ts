@@ -121,6 +121,7 @@ export interface GridContext {
   // presentation & events
   isHighlighted(key: RowKey): boolean
   rowClass(row: any, index: number): ClassValue
+  dataRowHeight: ComputedRef<((row: any) => string | undefined) | undefined>
   /** The columns whose cells render: all of them, or with `virtual-columns` those in view. */
   shownColumns: ComputedRef<readonly ResolvedColumn[]>
   /** `row-reorder` (only with the row reorder feature). */
